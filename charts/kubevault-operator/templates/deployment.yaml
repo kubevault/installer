@@ -72,6 +72,9 @@ spec:
         - --dc-dr-coord-kubeconfig=/etc/dr/coord/kubeconfig
         {{- end }}
         {{- end }}
+        {{- with .Values.kubernetesAuth.host }}
+        - --kubernetes-auth-host={{ . }}
+        {{- end }}
         {{- if include "appscode.licenseSecretName" . }}
         - --license-file=/var/run/secrets/appscode/license/key.txt
         {{- end }}
