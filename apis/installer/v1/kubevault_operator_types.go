@@ -97,6 +97,8 @@ type KubevaultOperatorSpec struct {
 	TenantIsolation TenantIsolationConfig `json:"tenantIsolation"`
 	// +optional
 	DCDR DCDRConfig `json:"dcDR"`
+	// +optional
+	KubernetesAuth KubernetesAuthConfig `json:"kubernetesAuth"`
 }
 
 // +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
@@ -136,4 +138,13 @@ type DCDRConfig struct {
 	// kubeconfig (key: kubeconfig) for the dr-controlplane's API server.
 	// +optional
 	CoordKubeconfigSecret string `json:"coordKubeconfigSecret"`
+}
+
+// KubernetesAuthConfig configures the Kubernetes API server Vault reviews logins with.
+type KubernetesAuthConfig struct {
+	// Host is the address of the hub's Kubernetes API server that the Vault of
+	// distributed VaultServers uses to review logins, reachable from pods in every
+	// member cluster. Empty: the address in the hub's kube-public/cluster-info.
+	// +optional
+	Host string `json:"host"`
 }

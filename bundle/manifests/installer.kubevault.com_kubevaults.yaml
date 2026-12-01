@@ -3643,6 +3643,23 @@ spec:
                     type: string
                   criticalAddon:
                     type: boolean
+                  dcDR:
+                    description: DCDRConfig configures distributed (cross data center)
+                      VaultServers.
+                    properties:
+                      coordKubeconfigSecret:
+                        description: |-
+                          CoordKubeconfigSecret names a Secret, in the operator's namespace, with a
+                          kubeconfig (key: kubeconfig) for the dr-controlplane's API server.
+                        type: string
+                      markerNamespace:
+                        description: |-
+                          MarkerNamespace is the namespace of the dr-controlplane primary-DC Leases and
+                          of the active-DC marker ConfigMaps.
+                        type: string
+                    required:
+                    - markerNamespace
+                    type: object
                   distro:
                     properties:
                       openshift:
@@ -3690,6 +3707,17 @@ spec:
                       type: object
                       x-kubernetes-map-type: atomic
                     type: array
+                  kubernetesAuth:
+                    description: KubernetesAuthConfig configures the Kubernetes API
+                      server Vault reviews logins with.
+                    properties:
+                      host:
+                        description: |-
+                          Host is the address of the hub's Kubernetes API server that the Vault of
+                          distributed VaultServers uses to review logins, reachable from pods in every
+                          member cluster. Empty: the address in the hub's kube-public/cluster-info.
+                        type: string
+                    type: object
                   license:
                     type: string
                   licenseSecretName:

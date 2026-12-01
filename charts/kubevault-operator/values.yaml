@@ -173,6 +173,13 @@ dcDR:
   # The operator reads the primary-DC Lease with it. Empty: no Lease reads.
   coordKubeconfigSecret: ""
 
+kubernetesAuth:
+  # Address of the hub's Kubernetes API server that the Vault of distributed
+  # VaultServers uses to review logins, reachable from pods in every member cluster
+  # (e.g. https://hub-api.hub-api-proxy.svc:6443). Its CA is the operator's in-cluster
+  # CA. Empty: the address in the hub's kube-public/cluster-info.
+  host: ""
+
 distro:
   openshift: false
   ubi: ""
