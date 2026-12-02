@@ -135,7 +135,8 @@ type DCDRConfig struct {
 	// of the active-DC marker ConfigMaps.
 	MarkerNamespace string `json:"markerNamespace"`
 	// CoordKubeconfigSecret names a Secret, in the operator's namespace, with a
-	// kubeconfig (key: kubeconfig) for the dr-controlplane's API server.
+	// kubeconfig (key: kubeconfig) for the dr-controlplane's API server. Empty: the
+	// hub's own API server holds the Leases and the operator reads them in-cluster.
 	// +optional
 	CoordKubeconfigSecret string `json:"coordKubeconfigSecret"`
 }

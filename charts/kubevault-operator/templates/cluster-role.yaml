@@ -176,3 +176,10 @@ rules:
   resources:
   - placementpolicies
   verbs: ["get", "list", "watch"]
+# The primary-DC Leases of distributed VaultServers, when the hub's own API server
+# holds them (dcDR.coordKubeconfigSecret empty).
+- apiGroups:
+  - coordination.k8s.io
+  resources:
+  - leases
+  verbs: ["get"]
