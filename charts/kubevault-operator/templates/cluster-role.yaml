@@ -163,9 +163,7 @@ rules:
   resources:
   - manifestworks
   verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
-# Distributed (cross data center) VaultServers: the operator runs Vault as a
-# CattleSet placed by a PlacementPolicy. Everything shipped to member clusters
-# goes through the ManifestWorks above.
+# Distributed VaultServers run as a CattleSet placed by a PlacementPolicy.
 - apiGroups:
   - apps.k8s.appscode.com
   resources:
@@ -176,8 +174,7 @@ rules:
   resources:
   - placementpolicies
   verbs: ["get", "list", "watch"]
-# The primary-DC Leases of distributed VaultServers, when the hub's own API server
-# holds them (dcDR.coordKubeconfigSecret empty).
+# Primary-DC Leases on the hub, used when dcDR.coordKubeconfigSecret is empty.
 - apiGroups:
   - coordination.k8s.io
   resources:

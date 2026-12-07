@@ -131,21 +131,18 @@ type TenantIsolationConfig struct {
 
 // DCDRConfig configures distributed (cross data center) VaultServers.
 type DCDRConfig struct {
-	// MarkerNamespace is the namespace of the dr-controlplane primary-DC Leases and
-	// of the active-DC marker ConfigMaps.
+	// MarkerNamespace is the namespace of the primary-DC Leases and active-DC marker ConfigMaps.
 	MarkerNamespace string `json:"markerNamespace"`
-	// CoordKubeconfigSecret names a Secret, in the operator's namespace, with a
-	// kubeconfig (key: kubeconfig) for the dr-controlplane's API server. Empty: the
-	// hub's own API server holds the Leases and the operator reads them in-cluster.
+	// CoordKubeconfigSecret names a Secret in the operator's namespace with a kubeconfig (key: kubeconfig)
+	// for the dr-controlplane API server. Empty: the Leases are read from the hub in-cluster.
 	// +optional
 	CoordKubeconfigSecret string `json:"coordKubeconfigSecret"`
 }
 
 // KubernetesAuthConfig configures the Kubernetes API server Vault reviews logins with.
 type KubernetesAuthConfig struct {
-	// Host is the address of the hub's Kubernetes API server that the Vault of
-	// distributed VaultServers uses to review logins, reachable from pods in every
-	// member cluster. Empty: the address in the hub's kube-public/cluster-info.
+	// Host is the hub API server address distributed Vaults review logins with; must be reachable
+	// from every member cluster. Empty: the address in kube-public/cluster-info.
 	// +optional
 	Host string `json:"host"`
 }
