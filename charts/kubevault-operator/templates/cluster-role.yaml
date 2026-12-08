@@ -174,9 +174,21 @@ rules:
   resources:
   - placementpolicies
   verbs: ["get", "list", "watch"]
-# Primary-DC Leases on the hub, used when dcDR.coordKubeconfigSecret is empty.
+# The VaultServer reports its own member entry in its FailoverGroup's status.
+- apiGroups:
+  - apps.k8s.appscode.com
+  resources:
+  - failovergroups
+  verbs: ["get", "list", "watch"]
+- apiGroups:
+  - apps.k8s.appscode.com
+  resources:
+  - failovergroups/status
+  verbs: ["patch"]
+# Primary-DC and health Leases on the hub, used when dcDR.coordKubeconfigSecret is empty;
+# patch writes the handoff of a planned switchover.
 - apiGroups:
   - coordination.k8s.io
   resources:
   - leases
-  verbs: ["get"]
+  verbs: ["get", "patch"]
