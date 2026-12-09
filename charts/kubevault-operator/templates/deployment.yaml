@@ -67,7 +67,9 @@ spec:
         - --max-namespace-slice-shards={{ .maxNamespaceSliceShards }}
         {{- end }}
         {{- with .Values.dcDR }}
+        {{- if ne .markerNamespace "dc-failover" }}
         - --dc-dr-marker-namespace={{ .markerNamespace }}
+        {{- end }}
         {{- if .coordKubeconfigSecret }}
         - --dc-dr-coord-kubeconfig=/etc/dr/coord/kubeconfig
         {{- end }}
