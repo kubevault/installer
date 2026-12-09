@@ -61,3 +61,9 @@ rules:
   resources:
   - "*"
   verbs: ["*"]
+# Read by the VaultServer validator via the cached client, hence list and watch.
+- apiGroups:
+  - apps.k8s.appscode.com
+  resources:
+  - placementpolicies
+  verbs: ["get", "list", "watch"]

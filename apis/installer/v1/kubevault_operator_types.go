@@ -95,6 +95,10 @@ type KubevaultOperatorSpec struct {
 	Distro shared.DistroSpec `json:"distro"`
 	// +optional
 	TenantIsolation TenantIsolationConfig `json:"tenantIsolation"`
+	// +optional
+	DCDR DCDRConfig `json:"dcDR"`
+	// +optional
+	KubernetesAuth KubernetesAuthConfig `json:"kubernetesAuth"`
 }
 
 // +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
@@ -123,4 +127,22 @@ type TenantIsolationConfig struct {
 	// MaxNamespaceSliceShards is how many NamespaceSlice shards the hub will ever track
 	// for one spoke.
 	MaxNamespaceSliceShards int `json:"maxNamespaceSliceShards"`
+}
+
+// DCDRConfig configures distributed (cross data center) VaultServers.
+type DCDRConfig struct {
+	// MarkerNamespace is the namespace of the primary-DC Leases and active-DC marker ConfigMaps.
+	MarkerNamespace string `json:"markerNamespace"`
+	// CoordKubeconfigSecret names a Secret in the operator's namespace with a kubeconfig (key: kubeconfig)
+	// for the dr-controlplane API server. Empty: the Leases are read from the hub in-cluster.
+	// +optional
+	CoordKubeconfigSecret string `json:"coordKubeconfigSecret"`
+}
+
+// KubernetesAuthConfig configures the Kubernetes API server Vault reviews logins with.
+type KubernetesAuthConfig struct {
+	// Host is the hub API server address distributed Vaults review logins with; must be reachable
+	// from every member cluster. Empty: the address in kube-public/cluster-info.
+	// +optional
+	Host string `json:"host"`
 }

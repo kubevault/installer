@@ -163,3 +163,32 @@ rules:
   resources:
   - manifestworks
   verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+# Distributed VaultServers run as a CattleSet placed by a PlacementPolicy.
+- apiGroups:
+  - apps.k8s.appscode.com
+  resources:
+  - cattlesets
+  verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+- apiGroups:
+  - apps.k8s.appscode.com
+  resources:
+  - placementpolicies
+  verbs: ["get", "list", "watch"]
+# The VaultServer reports its own member entry in its FailoverGroup's status.
+- apiGroups:
+  - apps.k8s.appscode.com
+  resources:
+  - failovergroups
+  verbs: ["get", "list", "watch"]
+- apiGroups:
+  - apps.k8s.appscode.com
+  resources:
+  - failovergroups/status
+  verbs: ["patch"]
+# Primary-DC and health Leases on the hub, used when dcDR.coordKubeconfigSecret is empty;
+# patch writes the handoff of a planned switchover.
+- apiGroups:
+  - coordination.k8s.io
+  resources:
+  - leases
+  verbs: ["get", "patch"]
