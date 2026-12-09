@@ -165,7 +165,7 @@ tenantIsolation:
 
 # Distributed (cross data center) VaultServers.
 dcDR:
-  # Namespace of the primary-DC Leases and active-DC marker ConfigMaps.
+  # Namespace of the primary-DC Leases and active-DC marker ConfigMaps. The operator passes dc-failover by default, so the flag is set only for another value.
   markerNamespace: dc-failover
   # Secret with a kubeconfig (key: kubeconfig) for the dr-controlplane API server. Empty: use the hub in-cluster.
   coordKubeconfigSecret: ""
