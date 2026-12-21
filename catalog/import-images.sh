@@ -47,4 +47,4 @@ $CMD push --allow-nondistributable-artifacts --insecure images/sigilr-openbao-2.
 $CMD push --allow-nondistributable-artifacts --insecure images/sigilr-openbao-2.6.1-sigilr.2.tar $IMAGE_REGISTRY/sigilr/openbao:2.6.1-sigilr.2
 $CMD push --allow-nondistributable-artifacts --insecure images/sigilr-openbao-2.6.5-sigilr.1.tar $IMAGE_REGISTRY/sigilr/openbao:2.6.5-sigilr.1
 $CMD push --allow-nondistributable-artifacts --insecure images/sigilr-openbao-2.6.5-sigilr.2.tar $IMAGE_REGISTRY/sigilr/openbao:2.6.5-sigilr.2
-$CMD push --allow-nondistributable-artifacts --insecure images/sigilr-openbao-2.7.3-sigilr.1.tar $IMAGE_REGISTRY/sigilr/openbao:2.7.3-sigilr.1
+$CMD push --allow-nondistributable-artifacts --insecure images/sigilr-openbao-2.7.4-sigilr.1.tar $IMAGE_REGISTRY/sigilr/openbao:2.7.4-sigilr.1

@@ -53,6 +53,6 @@ $CMD pull --allow-nondistributable-artifacts --insecure ghcr.io/sigilr/openbao:2
 $CMD pull --allow-nondistributable-artifacts --insecure ghcr.io/sigilr/openbao:2.6.1-sigilr.2 images/sigilr-openbao-2.6.1-sigilr.2.tar
 $CMD pull --allow-nondistributable-artifacts --insecure ghcr.io/sigilr/openbao:2.6.5-sigilr.1 images/sigilr-openbao-2.6.5-sigilr.1.tar
 $CMD pull --allow-nondistributable-artifacts --insecure ghcr.io/sigilr/openbao:2.6.5-sigilr.2 images/sigilr-openbao-2.6.5-sigilr.2.tar
-$CMD pull --allow-nondistributable-artifacts --insecure ghcr.io/sigilr/openbao:2.7.3-sigilr.1 images/sigilr-openbao-2.7.3-sigilr.1.tar
+$CMD pull --allow-nondistributable-artifacts --insecure ghcr.io/sigilr/openbao:2.7.4-sigilr.1 images/sigilr-openbao-2.7.4-sigilr.1.tar
 
 tar -czvf images.tar.gz images
