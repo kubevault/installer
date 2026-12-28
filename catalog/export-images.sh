@@ -32,6 +32,7 @@ mv /tmp/crane images
 
 CMD="./images/crane"
 
+$CMD pull --allow-nondistributable-artifacts --insecure docker.io/library/busybox:1.36 images/library-busybox-1.36.tar
 $CMD pull --allow-nondistributable-artifacts --insecure docker.io/openbao/openbao:2.4.3 images/openbao-openbao-2.4.3.tar
 $CMD pull --allow-nondistributable-artifacts --insecure docker.io/openbao/openbao:2.6.1 images/openbao-openbao-2.6.1.tar
 $CMD pull --allow-nondistributable-artifacts --insecure docker.io/openbao/openbao:2.7.1 images/openbao-openbao-2.7.1.tar

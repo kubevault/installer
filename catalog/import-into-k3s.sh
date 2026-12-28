@@ -24,6 +24,7 @@ fi
 TARBALL=${1:-}
 tar -zxvf $TARBALL
 
+k3s ctr images import images/library-busybox-1.36.tar
 k3s ctr images import images/openbao-openbao-2.4.3.tar
 k3s ctr images import images/openbao-openbao-2.6.1.tar
 k3s ctr images import images/openbao-openbao-2.7.1.tar

@@ -35,6 +35,7 @@ mv /tmp/crane .
 
 CMD="./crane"
 
+$CMD cp --allow-nondistributable-artifacts --insecure docker.io/library/busybox:1.36 $IMAGE_REGISTRY/busybox:1.36
 $CMD cp --allow-nondistributable-artifacts --insecure docker.io/openbao/openbao:2.4.3 $IMAGE_REGISTRY/openbao/openbao:2.4.3
 $CMD cp --allow-nondistributable-artifacts --insecure docker.io/openbao/openbao:2.6.1 $IMAGE_REGISTRY/openbao/openbao:2.6.1
 $CMD cp --allow-nondistributable-artifacts --insecure docker.io/openbao/openbao:2.7.1 $IMAGE_REGISTRY/openbao/openbao:2.7.1
