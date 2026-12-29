@@ -185,6 +185,17 @@ rules:
   resources:
   - failovergroups/status
   verbs: ["patch"]
+# The stats endpoints of a distributed VaultServer: its pods' slice IPs come from the ServiceImports.
+- apiGroups:
+  - networking.kubeslice.io
+  resources:
+  - serviceimports
+  verbs: ["get", "list", "watch"]
+- apiGroups:
+  - discovery.k8s.io
+  resources:
+  - endpointslices
+  verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
 # Primary-DC and health Leases on the hub, used when dcDR.coordKubeconfigSecret is empty;
 # patch writes the handoff of a planned switchover.
 - apiGroups:
