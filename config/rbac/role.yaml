@@ -59,26 +59,25 @@ rules:
   resources:
   - "deployments"
 
+# Verbs that the chart rules in custom_role.yaml lack but installing,
+# upgrading and uninstalling the release needs: hook Jobs and the webhook
+# configurations.
 - verbs:
-  - "*"
+  - "create"
+  - "delete"
+  - "list"
+  - "watch"
   apiGroups:
   - "batch"
   resources:
   - "jobs"
 - verbs:
-  - "*"
+  - "create"
+  - "delete"
   apiGroups:
   - "admissionregistration.k8s.io"
   resources:
   - "mutatingwebhookconfigurations"
   - "validatingwebhookconfigurations"
-# The webhook-server creates a hook ConfigMap in the release namespace and
-# deletes it once the hook succeeds (hook-delete-policy).
-- verbs:
-  - "delete"
-  apiGroups:
-  - ""
-  resources:
-  - "configmaps"
 
 # +kubebuilder:scaffold:rules

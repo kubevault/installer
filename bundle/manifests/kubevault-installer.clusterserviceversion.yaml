@@ -15,7 +15,7 @@ metadata:
               "license": "",
               "licenseSecretName": "",
               "monitoring": {
-                "agent": "",
+                "agent": "prometheus.io",
                 "serviceMonitor": {}
               },
               "registry": "",
@@ -34,7 +34,7 @@ metadata:
     capabilities: Auto Pilot
     categories: Security
     containerImage: ghcr.io/kubevault/kubevault-installer:v2026.12.31
-    createdAt: "2026-12-29T16:35:04Z"
+    createdAt: "2026-12-29T14:09:56Z"
     description: HashiCorp Vault and OpenBao operator for Kubernetes
     features.operators.openshift.io/disconnected: "true"
     features.operators.openshift.io/fips-compliant: "false"
@@ -113,13 +113,23 @@ spec:
           resources:
           - mutatingwebhookconfigurations
           verbs:
-          - '*'
+          - create
+          - delete
+          - get
+          - list
+          - patch
+          - watch
         - apiGroups:
           - admissionregistration.k8s.io
           resources:
           - validatingwebhookconfigurations
           verbs:
-          - '*'
+          - create
+          - delete
+          - get
+          - list
+          - patch
+          - watch
         - apiGroups:
           - apiextensions.k8s.io
           resources:
@@ -220,7 +230,11 @@ spec:
           resources:
           - jobs
           verbs:
-          - '*'
+          - create
+          - delete
+          - get
+          - list
+          - watch
         - apiGroups:
           - catalog.kubevault.com
           resources:
@@ -473,7 +487,6 @@ spec:
           - configmaps
           verbs:
           - create
-          - delete
           - get
           - list
           - patch
@@ -638,19 +651,17 @@ spec:
           resources:
           - jobs
           verbs:
-          - '*'
+          - create
+          - delete
+          - list
+          - watch
         - apiGroups:
           - admissionregistration.k8s.io
           resources:
           - mutatingwebhookconfigurations
           - validatingwebhookconfigurations
           verbs:
-          - '*'
-        - apiGroups:
-          - ""
-          resources:
-          - configmaps
-          verbs:
+          - create
           - delete
         - apiGroups:
           - authentication.k8s.io

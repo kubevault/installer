@@ -9,7 +9,7 @@ spec:
     registry: ''
     registryFQDN: ''
     monitoring:
-      agent: ''
+      agent: prometheus.io
       serviceMonitor: {}
   imagePullPolicy: IfNotPresent
   registryFQDN: ghcr.io

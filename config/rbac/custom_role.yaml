@@ -8,13 +8,23 @@ rules:
   resources:
   - mutatingwebhookconfigurations
   verbs:
-  - '*'
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - watch
 - apiGroups:
   - admissionregistration.k8s.io
   resources:
   - validatingwebhookconfigurations
   verbs:
-  - '*'
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - watch
 - apiGroups:
   - apiextensions.k8s.io
   resources:
@@ -115,7 +125,11 @@ rules:
   resources:
   - jobs
   verbs:
-  - '*'
+  - create
+  - delete
+  - get
+  - list
+  - watch
 - apiGroups:
   - catalog.kubevault.com
   resources:
@@ -368,7 +382,6 @@ rules:
   - configmaps
   verbs:
   - create
-  - delete
   - get
   - list
   - patch
