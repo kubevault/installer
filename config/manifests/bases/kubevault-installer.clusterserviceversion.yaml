@@ -5,7 +5,7 @@ metadata:
     alm-examples: '[]'
     capabilities: Auto Pilot
     categories: Security
-    containerImage: ghcr.io/kubevault/kubevault-installer:v2026.11.15
+    containerImage: ghcr.io/kubevault/kubevault-installer:v2026.12.31
     description: HashiCorp Vault and OpenBao operator for Kubernetes
     features.operators.openshift.io/disconnected: "true"
     features.operators.openshift.io/fips-compliant: "false"

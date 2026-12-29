@@ -15,7 +15,7 @@ spec:
   exporter:
     image: '{{ include "image.ghcr" (merge (dict "_repo" "kubevault/vault-exporter") $) }}:v0.1.1'
   initContainer:
-    image: '{{ include "image.dockerLibrary" (merge (dict "_repo" "busybox:1.36") $) }}'
+    image: '{{ include "image.dockerLibrary" (merge (dict "_repo" "busybox") $) }}:1.36'
   stash:
     addon:
       backupTask:
@@ -23,7 +23,7 @@ spec:
       restoreTask:
         name: vault-restore-1.10.3
   unsealer:
-    image: '{{ include "image.ghcr" (merge (dict "_repo" "kubevault/vault-unsealer") $) }}:v0.27.0{{ include "catalog.ubi" $ }}'
+    image: '{{ include "image.ghcr" (merge (dict "_repo" "kubevault/vault-unsealer") $) }}:v0.28.0{{ include "catalog.ubi" $ }}'
   vault:
     image: '{{ include "image.ghcr" (merge (dict "_repo" "sigilr/openbao") $) }}:2.6.5-sigilr.1'
   version: 2.6.5
@@ -47,7 +47,7 @@ spec:
   exporter:
     image: '{{ include "image.ghcr" (merge (dict "_repo" "kubevault/vault-exporter") $) }}:v0.1.1'
   initContainer:
-    image: '{{ include "image.dockerLibrary" (merge (dict "_repo" "busybox:1.36") $) }}'
+    image: '{{ include "image.dockerLibrary" (merge (dict "_repo" "busybox") $) }}:1.36'
   stash:
     addon:
       backupTask:
@@ -55,7 +55,7 @@ spec:
       restoreTask:
         name: vault-restore-1.10.3
   unsealer:
-    image: '{{ include "image.ghcr" (merge (dict "_repo" "kubevault/vault-unsealer") $) }}:v0.27.0{{ include "catalog.ubi" $ }}'
+    image: '{{ include "image.ghcr" (merge (dict "_repo" "kubevault/vault-unsealer") $) }}:v0.28.0{{ include "catalog.ubi" $ }}'
   vault:
     image: '{{ include "image.ghcr" (merge (dict "_repo" "sigilr/openbao") $) }}:2.6.5-sigilr.2'
   version: 2.6.5
