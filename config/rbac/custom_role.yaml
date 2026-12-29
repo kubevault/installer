@@ -40,6 +40,40 @@ rules:
   verbs:
   - '*'
 - apiGroups:
+  - apps.k8s.appscode.com
+  resources:
+  - cattlesets
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - apps.k8s.appscode.com
+  resources:
+  - failovergroups/status
+  verbs:
+  - patch
+- apiGroups:
+  - apps.k8s.appscode.com
+  resources:
+  - failovergroups
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apps.k8s.appscode.com
+  resources:
+  - placementpolicies
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
   - apps
   resources:
   - deployments
@@ -125,6 +159,25 @@ rules:
   - list
   - watch
 - apiGroups:
+  - coordination.k8s.io
+  resources:
+  - leases
+  verbs:
+  - get
+  - patch
+- apiGroups:
+  - discovery.k8s.io
+  resources:
+  - endpointslices
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
   - engine.kubevault.com
   resources:
   - '*'
@@ -198,6 +251,14 @@ rules:
   - servicemonitors
   verbs:
   - '*'
+- apiGroups:
+  - networking.kubeslice.io
+  resources:
+  - serviceimports
+  verbs:
+  - get
+  - list
+  - watch
 - apiGroups:
   - ops.kubevault.com
   resources:
