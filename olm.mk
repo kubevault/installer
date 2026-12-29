@@ -222,8 +222,10 @@ endif
 .PHONY: gen-custom-role
 gen-custom-role: role-aggregator ## Generate custom role for kubevault from the kubevault chart and its subcharts.
 	@# role-aggregator runs `helm template`, so the dependencies of the
-	@# kubevault chart must be fetched into its charts/ directory first.
-	helm dependency build charts/kubevault
+	@# kubevault chart must be fetched into its charts/ directory first. Use
+	@# `update` (not `build`) so Chart.lock is refreshed after the release
+	@# automation bumps the dependency versions in Chart.yaml.
+	helm dependency update charts/kubevault
 	$(ROLE_AGGREGATOR) \
 		--name kubevault-role \
 		--dir config/rbac/role.yaml \
