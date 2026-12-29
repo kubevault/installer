@@ -72,26 +72,13 @@ rules:
   resources:
   - "mutatingwebhookconfigurations"
   - "validatingwebhookconfigurations"
+# The webhook-server creates a hook ConfigMap in the release namespace and
+# deletes it once the hook succeeds (hook-delete-policy).
 - verbs:
-  - "*"
+  - "delete"
   apiGroups:
-  - "cert-manager.io"
+  - ""
   resources:
-  - "issuers"
-  - "certificates"
-- verbs:
-  - "*"
-  apiGroups:
-  - "security.openshift.io"
-  resources:
-  - "securitycontextconstraints"
-- verbs:
-  - "escalate"
-  - "bind"
-  apiGroups:
-  - "rbac.authorization.k8s.io"
-  resources:
-  - "clusterroles"
-  - "roles"
+  - "configmaps"
 
 # +kubebuilder:scaffold:rules

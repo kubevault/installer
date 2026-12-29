@@ -129,18 +129,6 @@ rules:
   verbs:
   - '*'
 - apiGroups:
-  - cert-manager.io
-  resources:
-  - certificates
-  verbs:
-  - '*'
-- apiGroups:
-  - cert-manager.io
-  resources:
-  - issuers
-  verbs:
-  - '*'
-- apiGroups:
   - cluster.open-cluster-management.io
   resourceNames:
   - features.ace.info
@@ -312,10 +300,8 @@ rules:
   resources:
   - clusterroles
   verbs:
-  - bind
   - create
   - delete
-  - escalate
   - get
   - list
   - patch
@@ -338,21 +324,13 @@ rules:
   resources:
   - roles
   verbs:
-  - bind
   - create
   - delete
-  - escalate
   - get
   - list
   - patch
   - update
   - watch
-- apiGroups:
-  - security.openshift.io
-  resources:
-  - securitycontextconstraints
-  verbs:
-  - '*'
 - apiGroups:
   - storage.k8s.io
   resources:
@@ -390,6 +368,7 @@ rules:
   - configmaps
   verbs:
   - create
+  - delete
   - get
   - list
   - patch
