@@ -7,7 +7,7 @@ spec:
   exporter:
     image: ghcr.io/kubevault/vault-exporter:v0.1.1
   initContainer:
-    image: docker.io/library/busybox
+    image: docker.io/library/busybox:1.36
   stash:
     addon:
       backupTask:
@@ -15,7 +15,7 @@ spec:
       restoreTask:
         name: vault-restore-1.10.3
   unsealer:
-    image: ghcr.io/kubevault/vault-unsealer:v0.27.0
+    image: ghcr.io/kubevault/vault-unsealer:v0.28.0
   vault:
     image: ghcr.io/appscode-images/vault:1.17.6
   version: 1.17.6

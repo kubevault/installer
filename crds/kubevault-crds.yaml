@@ -13713,6 +13713,30 @@ spec:
                       type: object
                   type: object
                 type: array
+              distributed:
+                type: boolean
+              distributedConfig:
+                properties:
+                  rolloutOrder:
+                    enum:
+                    - StandbyFirst
+                    - OneSiteAtATime
+                    - Parallel
+                    type: string
+                  sitePatches:
+                    items:
+                      properties:
+                        clusterName:
+                          type: string
+                        patch:
+                          type: object
+                          x-kubernetes-preserve-unknown-fields: true
+                      required:
+                      - clusterName
+                      - patch
+                      type: object
+                    type: array
+                type: object
               exposePrimary:
                 type: boolean
               halted:

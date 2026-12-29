@@ -7,8 +7,8 @@
 ```bash
 $ helm repo add appscode https://charts.appscode.com/stable/
 $ helm repo update
-$ helm search repo appscode/kubevault-operator --version=v0.27.0
-$ helm upgrade -i kubevault-operator appscode/kubevault-operator -n kubevault --create-namespace --version=v0.27.0
+$ helm search repo appscode/kubevault-operator --version=v0.28.0
+$ helm upgrade -i kubevault-operator appscode/kubevault-operator -n kubevault --create-namespace --version=v0.28.0
 ```
 
 ## Introduction
@@ -24,7 +24,7 @@ This chart deploys a HashiCorp Vault operator on a [Kubernetes](http://kubernete
 To install/upgrade the chart with the release name `kubevault-operator`:
 
 ```bash
-$ helm upgrade -i kubevault-operator appscode/kubevault-operator -n kubevault --create-namespace --version=v0.27.0
+$ helm upgrade -i kubevault-operator appscode/kubevault-operator -n kubevault --create-namespace --version=v0.28.0
 ```
 
 The command deploys a HashiCorp Vault operator on the Kubernetes cluster in the default configuration. The [configuration](#configuration) section lists the parameters that can be configured during installation.
@@ -105,6 +105,9 @@ The following table lists the configurable parameters of the `kubevault-operator
 | recommendationEngine.genRotateTLSRecommendationBeforeExpiryDay   | Rotate TLS recommendation will be generated before given day of expiration. It also depends on gen-rotate-tls-recommendation-before-expiry-year and gen-rotate-tls-recommendation-before-expiry-month flag. By default it is set as 0(zero).                                                                                                                                                                              | <code>0</code>                                                                                                                                                                                 |
 | tenantIsolation.maxSpokeNamespaces                               | How many OpenBao namespace entries a single NamespaceSlice shard holds before a spoke rolls over into the next shard.                                                                                                                                                                                                                                                                                                     | <code>256</code>                                                                                                                                                                               |
 | tenantIsolation.maxNamespaceSliceShards                          | How many NamespaceSlice shards the hub will ever track for one spoke.                                                                                                                                                                                                                                                                                                                                                     | <code>32</code>                                                                                                                                                                                |
+| dcDR.markerNamespace                                             | Namespace of the primary-DC Leases and active-DC marker ConfigMaps. The operator passes dc-failover by default, so the flag is set only for another value.                                                                                                                                                                                                                                                                | <code>dc-failover</code>                                                                                                                                                                       |
+| dcDR.coordKubeconfigSecret                                       | Secret with a kubeconfig (key: kubeconfig) for the dr-controlplane API server. Empty: use the hub in-cluster.                                                                                                                                                                                                                                                                                                             | <code>""</code>                                                                                                                                                                                |
+| kubernetesAuth.host                                              | Hub API server address for Vault login reviews, reachable from all member clusters. Empty: from kube-public/cluster-info.                                                                                                                                                                                                                                                                                                 | <code>""</code>                                                                                                                                                                                |
 | distro.openshift                                                 |                                                                                                                                                                                                                                                                                                                                                                                                                           | <code>false</code>                                                                                                                                                                             |
 | distro.ubi                                                       |                                                                                                                                                                                                                                                                                                                                                                                                                           | <code>""</code>                                                                                                                                                                                |
 
@@ -112,12 +115,12 @@ The following table lists the configurable parameters of the `kubevault-operator
 Specify each parameter using the `--set key=value[,key=value]` argument to `helm upgrade -i`. For example:
 
 ```bash
-$ helm upgrade -i kubevault-operator appscode/kubevault-operator -n kubevault --create-namespace --version=v0.27.0 --set replicaCount=1
+$ helm upgrade -i kubevault-operator appscode/kubevault-operator -n kubevault --create-namespace --version=v0.28.0 --set replicaCount=1
 ```
 
 Alternatively, a YAML file that specifies the values for the parameters can be provided while
 installing the chart. For example:
 
 ```bash
-$ helm upgrade -i kubevault-operator appscode/kubevault-operator -n kubevault --create-namespace --version=v0.27.0 --values values.yaml
+$ helm upgrade -i kubevault-operator appscode/kubevault-operator -n kubevault --create-namespace --version=v0.28.0 --values values.yaml
 ```
