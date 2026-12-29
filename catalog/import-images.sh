@@ -26,6 +26,7 @@ tar -zxvf $TARBALL
 
 CMD="./crane"
 
+$CMD push --allow-nondistributable-artifacts --insecure images/library-busybox-1.36.tar $IMAGE_REGISTRY/busybox:1.36
 $CMD push --allow-nondistributable-artifacts --insecure images/openbao-openbao-2.4.3.tar $IMAGE_REGISTRY/openbao/openbao:2.4.3
 $CMD push --allow-nondistributable-artifacts --insecure images/openbao-openbao-2.6.1.tar $IMAGE_REGISTRY/openbao/openbao:2.6.1
 $CMD push --allow-nondistributable-artifacts --insecure images/openbao-openbao-2.7.1.tar $IMAGE_REGISTRY/openbao/openbao:2.7.1

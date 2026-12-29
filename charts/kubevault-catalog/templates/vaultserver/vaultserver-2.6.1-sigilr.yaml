@@ -15,7 +15,7 @@ spec:
   exporter:
     image: '{{ include "image.ghcr" (merge (dict "_repo" "kubevault/vault-exporter") $) }}:v0.1.1'
   initContainer:
-    image: '{{ include "image.dockerLibrary" (merge (dict "_repo" "busybox") $) }}'
+    image: '{{ include "image.dockerLibrary" (merge (dict "_repo" "busybox:1.36") $) }}'
   stash:
     addon:
       backupTask:
@@ -47,7 +47,7 @@ spec:
   exporter:
     image: '{{ include "image.ghcr" (merge (dict "_repo" "kubevault/vault-exporter") $) }}:v0.1.1'
   initContainer:
-    image: '{{ include "image.dockerLibrary" (merge (dict "_repo" "busybox") $) }}'
+    image: '{{ include "image.dockerLibrary" (merge (dict "_repo" "busybox:1.36") $) }}'
   stash:
     addon:
       backupTask:
