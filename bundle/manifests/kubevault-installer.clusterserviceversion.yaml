@@ -12,24 +12,21 @@ metadata:
           },
           "spec": {
             "global": {
-              "imagePullSecrets": [],
+              "license": "",
+              "licenseSecretName": "",
+              "monitoring": {
+                "agent": "prometheus.io",
+                "serviceMonitor": {}
+              },
               "registry": "",
               "registryFQDN": ""
             },
-            "kubevault-catalog": {
-              "enabled": true
-            },
-            "kubevault-crd-manager": {
-              "enabled": true
-            },
-            "kubevault-crds": {
-              "enabled": true
-            },
-            "kubevault-operator": {
-              "enabled": true
-            },
-            "kubevault-webhook-server": {
-              "enabled": true
+            "imagePullPolicy": "IfNotPresent",
+            "registryFQDN": "ghcr.io",
+            "tester": {
+              "registry": "appscode",
+              "repository": "kubectl-nonroot",
+              "tag": "1.34"
             }
           }
         }
@@ -116,6 +113,8 @@ spec:
           resources:
           - mutatingwebhookconfigurations
           verbs:
+          - create
+          - delete
           - get
           - list
           - patch
@@ -125,6 +124,8 @@ spec:
           resources:
           - validatingwebhookconfigurations
           verbs:
+          - create
+          - delete
           - get
           - list
           - patch
@@ -229,7 +230,11 @@ spec:
           resources:
           - jobs
           verbs:
+          - create
+          - delete
           - get
+          - list
+          - watch
         - apiGroups:
           - catalog.kubevault.com
           resources:
@@ -641,6 +646,23 @@ spec:
           - deployments
           verbs:
           - '*'
+        - apiGroups:
+          - batch
+          resources:
+          - jobs
+          verbs:
+          - create
+          - delete
+          - list
+          - watch
+        - apiGroups:
+          - admissionregistration.k8s.io
+          resources:
+          - mutatingwebhookconfigurations
+          - validatingwebhookconfigurations
+          verbs:
+          - create
+          - delete
         - apiGroups:
           - authentication.k8s.io
           resources:
